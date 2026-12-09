@@ -18,7 +18,7 @@ flowchart LR
     User([Browser]) -->|GET / POST /| RootURLs["Expense_Traker/urls.py"]
     RootURLs --> AppURLs["Expenses/urls.py"]
     RootURLs -->|/admin/| Admin["Django Admin"]
-    AppURLs -->|"" or "delete/&lt;id&gt;/"| Views["Expenses/views.py"]
+    AppURLs -->|root or delete/id/| Views["Expenses/views.py"]
     Views <-->|ORM Queries| Model["Expenses/models.py"]
     Model <--> DB[(SQLite)]
     Views --> Template["templates/home.html"]
@@ -58,8 +58,8 @@ Expense-Tracker-Django/
 
 1. **Clone the repo**
    ```bash
-   git clone https://github.com
-   cd YOUR-REPO-NAME
+   git clone https://github.com/Varun111102/Expense-Tracker-Django.git
+   cd Expense-Tracker-Django
    ```
 
 2. **Set up a virtual environment**
@@ -80,4 +80,4 @@ Expense-Tracker-Django/
    python manage.py runserver
    ```
 
-5. Open `http://127.0.0` in your browser.
+5. Open `http://127.0.0.1:8000/` in your browser.
