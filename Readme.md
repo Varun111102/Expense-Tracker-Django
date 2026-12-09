@@ -50,6 +50,15 @@ node_home_template -->|"displays to"| node_user
 node_django_settings -->|"configures"| node_root_urls
 node_django_settings -->|"configures"| node_sqlite_db
 
+click node_root_urls "Expense_Traker/urls.py"
+click node_app_urls "Expenses/urls.py"
+click node_django_settings "Expense_Traker/settings.py"
+click node_home_view "Expenses/views.py"
+click node_delete_view "Expenses/views.py"
+click node_home_template "Expenses/templates/home.html"
+click node_django_admin "Expenses/admin.py"
+click node_expense_model "Expenses/models.py
+
 classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
 classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
 classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
