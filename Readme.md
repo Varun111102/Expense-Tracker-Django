@@ -11,18 +11,51 @@ A simple personal expense tracker built with Django and SQLite. It lets you log 
 - **Delete Entries:** Remove any expense directly from the dashboard.
 - **Admin Panel:** Manage expenses through Django's built-in `/admin/` dashboard.
 
-## Request Flow
+## Architecture
 
 ```mermaid
-flowchart LR
-    User([Browser]) -->|GET / POST /| RootURLs["Expense_Traker/urls.py"]
-    RootURLs --> AppURLs["Expenses/urls.py"]
-    RootURLs -->|/admin/| Admin["Django Admin"]
-    AppURLs -->|root or delete/id/| Views["Expenses/views.py"]
-    Views <-->|ORM Queries| Model["Expenses/models.py"]
-    Model <--> DB[(SQLite)]
-    Views --> Template["templates/home.html"]
-    Template --> User
+flowchart TD
+
+subgraph group_web_layer["Web layer"]
+  node_root_urls["Root URLconf<br/>[urls.py]"]
+  node_app_urls["App URLconf<br/>[urls.py]"]
+  node_django_settings["Django settings<br/>[settings.py]"]
+end
+
+subgraph group_expense_app["Expense application"]
+  node_home_view["Home view<br/>[views.py]"]
+  node_delete_view["Delete view<br/>[views.py]"]
+  node_home_template["Home template<br/>[home.html]"]
+  node_django_admin["Django admin registration<br/>[admin.py]"]
+end
+
+subgraph group_persistence["Persistence"]
+  node_expense_model["Expense model<br/>[models.py]"]
+  node_sqlite_db[("SQLite database")]
+end
+
+node_user(("Browser user"))
+
+node_user -->|"GET / POST requests"| node_root_urls
+node_root_urls -->|"includes"| node_app_urls
+node_root_urls -->|"routes to"| node_django_admin
+node_app_urls -->|"routes to"| node_home_view
+node_app_urls -->|"routes to"| node_delete_view
+node_home_view -->|"creates & queries"| node_expense_model
+node_home_view -->|"renders"| node_home_template
+node_delete_view -->|"deletes via ORM"| node_expense_model
+node_expense_model -->|"stored in"| node_sqlite_db
+node_django_admin -->|"registers"| node_expense_model
+node_home_template -->|"displays to"| node_user
+node_django_settings -->|"configures"| node_root_urls
+node_django_settings -->|"configures"| node_sqlite_db
+
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+class node_root_urls,node_app_urls,node_django_settings,node_user toneBlue
+class node_home_view,node_delete_view,node_home_template,node_django_admin toneAmber
+class node_expense_model,node_sqlite_db toneMint
 ```
 
 ## Project Layout
